@@ -8,7 +8,7 @@ import { getProjects, getTrendingProjects } from "@/lib/db/projects";
 import { buildMetadata } from "@/lib/seo";
 import { formatLedgerDate } from "@/lib/utils";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

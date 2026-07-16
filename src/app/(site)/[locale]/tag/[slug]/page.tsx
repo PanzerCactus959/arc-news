@@ -6,7 +6,7 @@ import { getArticlesByTag } from "@/lib/db/articles";
 import { getTagBySlug } from "@/lib/db/taxonomy";
 import { buildMetadata } from "@/lib/seo";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
