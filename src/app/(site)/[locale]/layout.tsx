@@ -17,7 +17,7 @@ const newsreader = Newsreader({ subsets: ["latin", "latin-ext"], variable: "--fo
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
 
 export function generateStaticParams() {
-  return locales.map((locale) => ({ locale }));
+  return [{ locale: "vi" }, { locale: "en" }];
 }
 
 export const metadata: Metadata = {

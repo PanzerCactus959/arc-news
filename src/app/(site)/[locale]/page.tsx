@@ -14,7 +14,7 @@ import {
 import { getCategoryTree } from "@/lib/db/taxonomy";
 import { buildMetadata } from "@/lib/seo";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

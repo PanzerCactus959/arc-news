@@ -17,12 +17,8 @@ import { absoluteUrl, formatDate, formatLedgerDate } from "@/lib/utils";
 export const dynamicParams = true;
 export const revalidate = 3600;
 
-export async function generateStaticParams() {
-  const [vi, en] = await Promise.all([getAllPublishedSlugs("vi", 200), getAllPublishedSlugs("en", 200)]);
-  return [
-    ...vi.map((t) => ({ locale: "vi", slug: t.slug })),
-    ...en.map((t) => ({ locale: "en", slug: t.slug })),
-  ];
+export function generateStaticParams() {
+  return [];
 }
 
 async function load(locale: string, slug: string) {
