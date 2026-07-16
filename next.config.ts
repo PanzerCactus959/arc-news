@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  serverExternalPackages: ["bcryptjs", "cloudinary", "isomorphic-dompurify", "@exodus"],
+  serverExternalPackages: ["bcryptjs", "cloudinary"],
+  transpilePackages: ["@exodus/bytes", "isomorphic-dompurify"],
   poweredByHeader: false,
   images: {
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com" }],
