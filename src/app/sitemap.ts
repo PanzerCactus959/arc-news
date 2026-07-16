@@ -5,7 +5,7 @@ import { getAllCategoriesFlat } from "@/lib/db/taxonomy";
 import { locales, routes } from "@/i18n/config";
 import { absoluteUrl } from "@/lib/utils";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
