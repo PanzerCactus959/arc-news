@@ -1,0 +1,281 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Locale {
+  VI
+  EN
+}
+
+enum ArticleStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum UserRole {
+  ADMIN
+}
+
+enum Importance {
+  MINOR
+  MAJOR
+  MILESTONE
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  avatarUrl    String?
+  role         UserRole @default(ADMIN)
+  createdAt    DateTime @default(now())
+
+  articles Article[]
+  media    Media[]
+
+  @@map("users")
+}
+
+model Media {
+  id           String   @id @default(uuid())
+  publicId     String   @unique
+  url          String
+  width        Int
+  height       Int
+  format       String
+  bytes        Int
+  alt          String?
+  uploadedById String?
+  createdAt    DateTime @default(now())
+
+  uploadedBy User?     @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  articles   Article[]
+  projects   Project[]
+
+  @@index([createdAt(sort: Desc)])
+  @@map("media")
+}
+
+model Category {
+  id        String  @id @default(uuid())
+  parentId  String?
+  sortOrder Int     @default(0)
+
+  parent   Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[] @relation("CategoryTree")
+
+  translations CategoryTranslation[]
+  articles     Article[]
+  projects     Project[]
+
+  @@index([parentId, sortOrder])
+  @@map("categories")
+}
+
+model CategoryTranslation {
+  id          String  @id @default(uuid())
+  categoryId  String
+  locale      Locale
+  name        String
+  slug        String
+  description String?
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, locale])
+  @@unique([locale, slug])
+  @@map("category_translations")
+}
+
+model Tag {
+  id String @id @default(uuid())
+
+  translations TagTranslation[]
+  articles     ArticleTag[]
+
+  @@map("tags")
+}
+
+model TagTranslation {
+  id     String @id @default(uuid())
+  tagId  String
+  locale Locale
+  name   String
+  slug   String
+
+  tag Tag @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([tagId, locale])
+  @@unique([locale, slug])
+  @@map("tag_translations")
+}
+
+model Article {
+  id           String        @id @default(uuid())
+  authorId     String
+  categoryId   String
+  coverMediaId String?
+  status       ArticleStatus @default(DRAFT)
+  isFeatured   Boolean       @default(false)
+  publishedAt  DateTime?
+  scheduledAt  DateTime?
+  viewCount    Int           @default(0)
+  sourceUrl    String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  author     User     @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  coverMedia Media?   @relation(fields: [coverMediaId], references: [id], onDelete: SetNull)
+
+  translations ArticleTranslation[]
+  tags         ArticleTag[]
+  views        ArticleView[]
+  projects     ArticleProject[]
+  timeline     TimelineEvent[]
+
+  @@index([status, publishedAt(sort: Desc)])
+  @@index([categoryId, status, publishedAt(sort: Desc)])
+  @@index([status, isFeatured, publishedAt(sort: Desc)])
+  @@index([status, scheduledAt])
+  @@map("articles")
+}
+
+model ArticleTranslation {
+  id             String @id @default(uuid())
+  articleId      String
+  locale         Locale
+  slug           String
+  title          String
+  excerpt        String
+  contentJson    Json
+  contentHtml    String
+  readingTime    Int    @default(1)
+  seoTitle       String?
+  seoDescription String?
+
+  /// Cột generated tsvector — tạo bởi prisma/sql/search.sql
+  searchVector Unsupported("tsvector")?
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([articleId, locale])
+  @@unique([locale, slug])
+  @@map("article_translations")
+}
+
+model ArticleTag {
+  articleId String
+  tagId     String
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tag     Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, tagId])
+  @@index([tagId])
+  @@map("article_tags")
+}
+
+model ArticleView {
+  id        String   @id @default(uuid())
+  articleId String
+  day       DateTime @db.Date
+  count     Int      @default(0)
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([articleId, day])
+  @@index([day])
+  @@map("article_views")
+}
+
+model Project {
+  id             String    @id @default(uuid())
+  categoryId     String
+  logoMediaId    String?
+  websiteUrl     String?
+  twitterUrl     String?
+  docsUrl        String?
+  isFeatured     Boolean   @default(false)
+  sortOrder      Int       @default(0)
+  lastVerifiedAt DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  logo     Media?   @relation(fields: [logoMediaId], references: [id], onDelete: SetNull)
+
+  translations ProjectTranslation[]
+  articles     ArticleProject[]
+  timeline     TimelineEvent[]
+
+  @@index([categoryId, sortOrder])
+  @@index([isFeatured])
+  @@map("projects")
+}
+
+model ProjectTranslation {
+  id          String @id @default(uuid())
+  projectId   String
+  locale      Locale
+  slug        String
+  name        String
+  tagline     String
+  contentHtml String @default("")
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, locale])
+  @@unique([locale, slug])
+  @@map("project_translations")
+}
+
+model ArticleProject {
+  articleId String
+  projectId String
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, projectId])
+  @@index([projectId])
+  @@map("article_projects")
+}
+
+model TimelineEvent {
+  id         String     @id @default(uuid())
+  projectId  String?
+  articleId  String?
+  happenedAt DateTime   @db.Date
+  importance Importance @default(MINOR)
+
+  project Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  article Article? @relation(fields: [articleId], references: [id], onDelete: SetNull)
+
+  translations TimelineEventTranslation[]
+
+  @@index([happenedAt(sort: Desc)])
+  @@map("timeline_events")
+}
+
+model TimelineEventTranslation {
+  id          String @id @default(uuid())
+  eventId     String
+  locale      Locale
+  title       String
+  description String @default("")
+
+  event TimelineEvent @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, locale])
+  @@map("timeline_event_translations")
+}

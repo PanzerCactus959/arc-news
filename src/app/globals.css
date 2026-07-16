@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ARC News — hệ thống thiết kế "Sổ cái" (The Ledger)
+   Arc là hạ tầng thanh toán: finality dưới 1 giây, USDC làm gas.
+   Nên trang này trông như một sổ cái, không như một blog.
+   ========================================================================== */
+
+@theme {
+  --color-paper: #fcfcfa;
+  --color-paper-sunk: #f4f4f1;
+  --color-ink: #171a21;
+  --color-ink-soft: #3a4050;
+  --color-slate: #656c7c;
+  --color-rule: #e6e7eb;
+  --color-rule-soft: #f0f1f3;
+  --color-signal: #1f4fd8;
+  --color-signal-soft: #eaefff;
+  --color-final: #0f8a5f;
+
+  --font-display: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius-none: 0px;
+}
+
+:root[data-theme="dark"],
+:root.dark {
+  --color-paper: #0e1015;
+  --color-paper-sunk: #161921;
+  --color-ink: #eceef2;
+  --color-ink-soft: #b9bfcc;
+  --color-slate: #868d9d;
+  --color-rule: #262b36;
+  --color-rule-soft: #1c202a;
+  --color-signal: #6e93ff;
+  --color-signal-soft: #171f38;
+  --color-final: #3fbd8c;
+}
+
+* { border-color: var(--color-rule); }
+
+html { color-scheme: light; }
+:root[data-theme="dark"] html,
+html:has(:root.dark) { color-scheme: dark; }
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+::selection { background: var(--color-signal); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+/* --- Dải metadata kiểu biên lai thanh toán --------------------------------
+   Đây là signature element: mỗi bài viết mang một dòng mono như một bút toán. */
+.ledger-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 10px;
+}
+.ledger-meta > * + *::before {
+  content: "·";
+  margin-right: 10px;
+  color: var(--color-rule);
+}
+
+/* Dòng sổ cái: hover kéo con trỏ sang phải, không phóng to, không đổ bóng. */
+.ledger-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 0 24px;
+  padding: 22px 0;
+  border-top: 1px solid var(--color-rule);
+  transition: background-color 120ms ease;
+}
+.ledger-row:hover { background: var(--color-rule-soft); }
+.ledger-row:last-child { border-bottom: 1px solid var(--color-rule); }
+@media (max-width: 640px) {
+  .ledger-row { grid-template-columns: 1fr; gap: 8px; }
+}
+
+.ledger-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--color-slate);
+  padding-top: 4px;
+}
+
+/* --- Nội dung bài viết ---------------------------------------------------- */
+.prose-arc {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.72;
+  color: var(--color-ink);
+}
+.prose-arc > * + * { margin-top: 1.35em; }
+.prose-arc h2 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 2.4em;
+  padding-top: 0.7em;
+  border-top: 1px solid var(--color-rule);
+  scroll-margin-top: 90px;
+}
+.prose-arc h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  margin-top: 1.9em;
+  scroll-margin-top: 90px;
+}
+.prose-arc a {
+  color: var(--color-signal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.prose-arc ul, .prose-arc ol { padding-left: 1.3em; }
+.prose-arc ul { list-style: none; }
+.prose-arc ul > li { position: relative; }
+.prose-arc ul > li::before {
+  content: "—";
+  position: absolute;
+  left: -1.3em;
+  color: var(--color-slate);
+}
+.prose-arc ol { list-style: decimal; }
+.prose-arc li + li { margin-top: 0.5em; }
+.prose-arc blockquote {
+  border-left: 2px solid var(--color-signal);
+  padding-left: 1.1em;
+  color: var(--color-ink-soft);
+  font-style: italic;
+}
+.prose-arc code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--color-paper-sunk);
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--color-rule);
+}
+.prose-arc pre {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  background: var(--color-paper-sunk);
+  border: 1px solid var(--color-rule);
+  padding: 16px;
+  overflow-x: auto;
+}
+.prose-arc pre code { background: none; border: none; padding: 0; }
+.prose-arc img { width: 100%; height: auto; border: 1px solid var(--color-rule); }
+.prose-arc hr { border: 0; border-top: 1px solid var(--color-rule); margin: 2.6em 0; }
+.prose-arc table { width: 100%; border-collapse: collapse; font-family: var(--font-display); font-size: 15px; }
+.prose-arc th, .prose-arc td { border: 1px solid var(--color-rule); padding: 8px 12px; text-align: left; }
+.prose-arc th { background: var(--color-paper-sunk); font-weight: 600; }
+
+/* --- Trình soạn thảo (admin) --------------------------------------------- */
+.tiptap { outline: none; min-height: 460px; }
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--color-slate);
+  pointer-events: none;
+  height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

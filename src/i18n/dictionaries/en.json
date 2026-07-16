@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Home",
+    "projects": "Projects",
+    "timeline": "Timeline",
+    "search": "Search",
+    "menu": "Menu"
+  },
+  "home": {
+    "tagline": "News and data on the Arc ecosystem",
+    "featured": "Featured",
+    "latest": "Latest",
+    "trending": "Trending now",
+    "mostRead": "Most read",
+    "categories": "Categories",
+    "empty": "No articles yet. Sign in to the admin panel to write the first one."
+  },
+  "article": {
+    "by": "By",
+    "readingTime": "{n} min read",
+    "toc": "Contents",
+    "tags": "Tags",
+    "related": "Related reading",
+    "relatedProjects": "Projects mentioned",
+    "source": "Sources",
+    "updated": "Updated",
+    "notTranslated": "This article has no Vietnamese version yet.",
+    "views": "views"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search titles and content…",
+    "submit": "Search",
+    "resultsFor": "Results for",
+    "count": "{n} articles",
+    "empty": "No articles match that search.",
+    "hint": "Type a keyword to start searching."
+  },
+  "projects": {
+    "title": "Arc ecosystem",
+    "subtitle": "A directory of the teams building on Arc.",
+    "all": "All",
+    "trending": "Most mentioned",
+    "website": "Website",
+    "docs": "Docs",
+    "verified": "Last checked",
+    "mentions": "{n} articles mention this",
+    "empty": "The directory is empty."
+  },
+  "timeline": {
+    "title": "Arc timeline",
+    "subtitle": "Milestones across the network and its ecosystem.",
+    "empty": "No events yet."
+  },
+  "category": { "articles": "{n} articles" },
+  "common": {
+    "readMore": "Read on",
+    "backHome": "Back home",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This URL doesn't exist, or the article was taken down.",
+    "rss": "RSS",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "language": "Language",
+    "page": "Page",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "footer": {
+    "about": "ARC News is an independent publication covering the Arc ecosystem. Not affiliated with Circle.",
+    "disclaimer": "Information only. Nothing here is investment advice.",
+    "rights": "All rights reserved."
+  }
+}

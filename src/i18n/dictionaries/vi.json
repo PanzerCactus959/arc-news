@@ -1,0 +1,76 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "projects": "Dự án",
+    "timeline": "Dòng thời gian",
+    "search": "Tìm kiếm",
+    "menu": "Menu"
+  },
+  "home": {
+    "tagline": "Tin tức và dữ liệu về hệ sinh thái Arc",
+    "featured": "Bài nổi bật",
+    "latest": "Mới nhất",
+    "trending": "Đang được đọc",
+    "mostRead": "Xem nhiều",
+    "categories": "Danh mục",
+    "empty": "Chưa có bài viết nào. Đăng nhập vào trang quản trị để viết bài đầu tiên."
+  },
+  "article": {
+    "by": "Tác giả",
+    "readingTime": "{n} phút đọc",
+    "toc": "Nội dung",
+    "tags": "Thẻ",
+    "related": "Bài liên quan",
+    "relatedProjects": "Dự án được nhắc tới",
+    "source": "Nguồn tham khảo",
+    "updated": "Cập nhật",
+    "notTranslated": "Bài này chưa có bản tiếng Anh.",
+    "views": "lượt xem"
+  },
+  "search": {
+    "title": "Tìm kiếm",
+    "placeholder": "Tìm theo tiêu đề hoặc nội dung…",
+    "submit": "Tìm",
+    "resultsFor": "Kết quả cho",
+    "count": "{n} bài viết",
+    "empty": "Không tìm thấy bài viết nào khớp.",
+    "hint": "Nhập từ khoá để bắt đầu tìm."
+  },
+  "projects": {
+    "title": "Hệ sinh thái Arc",
+    "subtitle": "Danh bạ các dự án đang xây dựng trên Arc.",
+    "all": "Tất cả",
+    "trending": "Được nhắc nhiều nhất",
+    "website": "Website",
+    "docs": "Tài liệu",
+    "verified": "Kiểm tra lần cuối",
+    "mentions": "{n} bài viết nhắc tới",
+    "empty": "Chưa có dự án nào trong danh bạ."
+  },
+  "timeline": {
+    "title": "Dòng thời gian Arc",
+    "subtitle": "Các mốc quan trọng của mạng lưới và hệ sinh thái.",
+    "empty": "Chưa có sự kiện nào."
+  },
+  "category": { "articles": "{n} bài viết" },
+  "common": {
+    "readMore": "Đọc tiếp",
+    "backHome": "Về trang chủ",
+    "notFoundTitle": "Không tìm thấy trang",
+    "notFoundBody": "Đường dẫn này không tồn tại hoặc bài viết đã bị gỡ.",
+    "rss": "RSS",
+    "theme": "Giao diện",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "themeSystem": "Theo hệ thống",
+    "language": "Ngôn ngữ",
+    "page": "Trang",
+    "prev": "Trước",
+    "next": "Sau"
+  },
+  "footer": {
+    "about": "ARC News là trang tin độc lập về hệ sinh thái Arc. Không liên kết với Circle.",
+    "disclaimer": "Nội dung chỉ mang tính thông tin, không phải lời khuyên đầu tư.",
+    "rights": "Bảo lưu mọi quyền."
+  }
+}
