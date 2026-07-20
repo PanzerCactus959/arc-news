@@ -28,12 +28,12 @@ export function Footer({ locale, dict }: { locale: AppLocale; dict: Dictionary }
               arc.io ↗
             </a>
             <a
-              href="https://docs.arc.io"
+              href="https://x.com/ClownxEth"
               rel="noopener noreferrer nofollow"
               target="_blank"
               className="hover:text-ink"
             >
-              docs.arc.io ↗
+              X.com ↗
             </a>
           </div>
         </div>
